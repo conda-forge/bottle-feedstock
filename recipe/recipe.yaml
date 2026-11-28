@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: 0.13.4
+  version: "0.13.5"
 
 package:
   name: bottle
@@ -9,7 +9,7 @@ package:
 
 source:
   url: https://github.com/bottlepy/bottle/archive/${{ version }}.tar.gz
-  sha256: 807c789c3184d7070010dbdf1339ee46ff9fb9b6694d7caa3047f975f8a7df60
+  sha256: 2d79fcbd5941f9fd0fc88b8bc5bddf3e5cd2becb286982f2585064630d0f2fe2
 
 build:
   number: 0
@@ -32,7 +32,9 @@ tests:
       imports:
         - bottle
       pip_check: true
-      python_version: ${{ python_min }}.*
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
   - script:
       - bottle --help
     requirements:
